@@ -1,0 +1,73 @@
+<div class="col-md-12 mt-2">
+    <h2 class="mb-4">Students List</h2>
+
+    <a href="/student/create" class="btn btn-success btn-sm mb-3">Add New Student</a>
+
+    <div class="table-responsive">
+        <!-- <table class="table table-bordered text-center align-middle"> -->
+        <table class="table border text-center table-bordered align-middle">
+            <thead class="table-white">
+                <tr>
+                    <th>No</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Sex</th>
+                    <th>Age</th>
+                    <th>Address</th>
+                    <th>Date of Birth</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(students.length> 0) { %>
+                    <% students.forEach((student, index)=> { %>
+                        <tr>
+                            <td>
+                                <%= index + 1 %>
+                            </td>
+                            <td>
+                                <% if(student.image) { %>
+                                    <img src="<%= student.image %>" alt="Image" width="60" height="60"
+                                        class="rounded-circle">
+                                    <% } else { %>
+                                        N/A
+                                        <% } %>
+                            </td>
+                            <td>
+                                <%= student.name %>
+                            </td>
+                            <td>
+                                <%= student.sex %>
+                            </td>
+                            <td>
+                                <%= student.age %>
+                            </td>
+                            <td>
+                                <%= student.address %>
+                            </td>
+                            <td>
+                                <%= new Date(student.dob).toLocaleDateString('en-US') %> <!-- mm/dd/yyyy -->
+                            </td>
+
+                            <td>
+                                <%= student.email %>
+                            </td>
+                            <td>
+                                <a href="/student/<%= student.id %>/edit" class="btn btn-sm btn-warning">Editor</a>
+                                <form action="/student/<%= student.id %>/delete" method="POST" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="9">No students found</td>
+                                </tr>
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

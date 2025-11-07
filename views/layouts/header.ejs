@@ -1,0 +1,52 @@
+  <nav class="navbar navbar-expand-lg navbar-light bg-white"
+    style="height: 68px; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;">
+    <div class="container-fluid">
+      <div id="sidebarToggle" class="d-flex align-items-center justify-content-center me-4 pt-1 shadow-sm" 
+        style="width: 45px; height: 35px; border-radius: 5px; background: rgb(0, 65, 229); cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: all 0.3s ease;">
+        <i class="bi bi-list fs-4 text-white"></i>
+      </div>
+
+      <!-- Header Sidebar -->
+      <span class="navbar-brand mb-0 h1 ">
+          Admin Dashboard
+      </span>
+
+      <!-- Right-side items -->
+      <div class="d-flex ms-auto align-items-center">
+        <!-- Guest Message Button -->
+        <a class="text-secondary text-decoration-none me-3" data-bs-toggle="modal" data-bs-target="#guestMessageModal">
+          <i class="bi bi-envelope"></i> Messages
+        </a>
+        
+        <!-- Language Dropdown -->
+        <div class="dropdown me-3">
+          <a class="text-secondary text-decoration-none dropdown-toggle" href="#" id="langDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-globe"></i> Language
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langDropdown">
+            <li><a class="dropdown-item" href="#">English</a></li>
+            <li><a class="dropdown-item" href="#">French</a></li>
+            <li><a class="dropdown-item" href="#">Spanish</a></li>
+            <li><a class="dropdown-item" href="#">Khmer</a></li>
+          </ul>
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown">
+          <a class="text-secondary text-decoration-none dropdown-toggle" type="button" id="profileDropdown"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="/"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
